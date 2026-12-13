@@ -24,9 +24,13 @@ A change that reaches the whole system does not bring that run forward on its ow
 
 Every expensive run must answer a question a cheaper one can't. <Name this product's expensive runs>; do only the ones a change can move. Reuse a result that is still valid, and rerun only what a change could have invalidated. Docs and data that no code reads need no run at all.
 
-Write the test first. Before changing behaviour or fixing a bug, invoke <skill: write-tests> and follow its red/green workflow. Test what the product does and how it fails, not how the code is shaped.
+Default to end-to-end or system-level tests for regression coverage; use a unit test only for specific, complex business logic when fast feedback will materially speed development.
+
+Write the test first. Before changing behaviour or fixing a bug, invoke <skill: write-tests> and follow its red/green workflow. Test what the product does and how it fails. Never test presentation as a string: a class name is no more logic than a marketing headline.
 
 A change that shouldn't alter behaviour (a refactor, a performance change) must leave the output unchanged, or be a named decision.
+
+A failure you see is yours to fix, whether or not your change caused it. Fix an unrelated failure in its own commit.
 
 Never loosen a requirement to make a check pass. A narrow pass proves a narrow claim: say what you verified, what you assumed and what is unfinished.
 
@@ -55,7 +59,7 @@ Use what the repo already chose before writing your own. Find the existing owner
 
 Prefer one general rule to a special case, and a simple structure to an abstraction nobody needs yet.
 
-Spend margin on simplicity. When something has room to spare against its budget (frame time, startup, memory, bandwidth), use that room to keep the design simple. Don't add machinery to make a thing faster than it needs to be, and take such machinery out when the margin shows it wasn't needed. When something replaces an old mechanism, delete the old one. When a change exposes a duplicate or a stale owner, invoke <skill: refactor-clean>.
+Spend margin on simplicity. When something has room to spare against its budget (frame time, startup, memory, bandwidth), use that room to keep the design simple. Don't add machinery to make a thing faster than it needs to be, and take such machinery out when the margin shows it wasn't needed. When something replaces an old mechanism, delete the old one. When a change exposes a duplicate or a stale owner, invoke <skill: refactor-change>.
 
 ## Parallel work stays cheap
 
